@@ -621,93 +621,8 @@
 
         const MILESTONES = [
             {
-                id: 'datavalley',
-                num: '01',
-                themeClass: 'is-sky',
-                company: 'DataValley',
-                logoUrl: 'https://s3.eu-west-1.wasabisys.com/datavalley-certificates/new%20lms%20images/logo_black_font.png',
-                division: 'Full-Stack Web Engineering',
-                productLogoUrl: null,
-                shortRole: 'Internship in Python Web Development',
-                fullRole: 'Internship in Python Web Development',
-                period: '2024 – 2025',
-                duration: '6 Months • Internship',
-                isCurrent: false,
-                summary: 'Built dynamic, database-driven web applications using Python, Flask, and Django—integrating clean RESTful backends with responsive HTML, CSS, and JavaScript interfaces.',
-                metrics: [
-                    { value: 'Flask & Django', label: 'Backend Stack' },
-                    { value: 'Full-Stack', label: 'REST API + UI' },
-                    { value: '6 Months', label: 'Engineering' }
-                ],
-                skills: ['Python', 'Flask', 'Django', 'HTML5', 'CSS3', 'JavaScript', 'REST APIs'],
-                highlights: [
-                    {
-                        title: 'Dynamic Python Web Applications',
-                        desc: 'Developed full-stack web applications using Python, Flask, and Django with clean MVC architecture, authentication flows, and structured relational persistence.'
-                    },
-                    {
-                        title: 'Responsive Frontend & API Integration',
-                        desc: 'Integrated HTML, CSS, and JavaScript interfaces with backend REST endpoints to create responsive, accessible, and user-friendly web experiences.'
-                    }
-                ],
-                projectsAndArticles: [
-                    {
-                        name: 'Verified Internship Credential',
-                        subtitle: 'Python Full-Stack Web Development • 2024 – 2025',
-                        primaryLabel: 'View Certificate PDF',
-                        primaryUrl: 'img/DV-1c02cd48-Tusha Rahul Bellamkonda_InternshipCertificate.pdf',
-                        primaryExternal: true,
-                        secondaryUrl: null
-                    }
-                ]
-            },
-            {
-                id: 'tiger-analytics',
-                num: '02',
-                themeClass: 'is-amber',
-                company: 'Tiger Analytics',
-                logoUrl: 'https://media.instahyre.com/images/profile/base/employer/14091/8765b29f06/Tiger_logo.webp',
-                division: 'Enterprise Data Science & Business Intelligence',
-                productLogoUrl: null,
-                shortRole: 'Data Science and Analytics Intern',
-                fullRole: 'Data Science and Analytics Intern',
-                period: 'April 2025 – June 2025',
-                duration: '3 Months • Internship',
-                isCurrent: false,
-                summary: 'Engineered predictive features and exploratory data pipelines across 5GB+ enterprise retail datasets using Python and SQL, paired with automated Power BI executive dashboards.',
-                metrics: [
-                    { value: '5GB+', label: 'Retail Datasets' },
-                    { value: '30% Faster', label: 'Exec Reporting' },
-                    { value: 'Python + SQL', label: 'Feature Pipelines' }
-                ],
-                skills: ['Python', 'SQL', 'Feature Engineering', 'Exploratory Data Analysis', 'Power BI', 'Retail Analytics'],
-                highlights: [
-                    {
-                        title: 'Large-Scale Retail Data Engineering',
-                        desc: 'Performed feature engineering and exploratory data analysis (EDA) on 5GB+ retail datasets using Python and SQL to uncover seasonal demand and inventory patterns.'
-                    },
-                    {
-                        title: 'Executive Power BI Dashboarding',
-                        desc: 'Designed interactive Power BI dashboards that reduced executive report generation time by 30% and significantly improved cross-team decision visibility.'
-                    }
-                ],
-                projectsAndArticles: [
-                    {
-                        name: 'Verified Internship Certificate',
-                        subtitle: 'Data Science & Analytics • April 2025 – June 2025 (3 Months)',
-                        primaryLabel: 'View Certificate',
-                        primaryIcon: 'fa-award',
-                        primaryUrl: 'img/Tiger-Analytics.png',
-                        primaryExternal: true,
-                        secondaryLabel: 'LinkedIn Post',
-                        secondaryIcon: 'fab fa-linkedin',
-                        secondaryUrl: 'https://www.linkedin.com/feed/update/urn:li:ugcPost:7358874089404469248/'
-                    }
-                ]
-            },
-            {
                 id: 'tabner-konfigai',
-                num: '03',
+                num: '01',
                 themeClass: 'is-orange',
                 company: 'Tabner Inc.',
                 logoUrl: 'https://tabnerglobal.com/images/logo8.png',
@@ -767,10 +682,95 @@
                         secondaryUrl: 'https://github.com/Rahul6158/Pioneer-Nexus'
                     }
                 ]
+            },
+            {
+                id: 'tiger-analytics',
+                num: '02',
+                themeClass: 'is-amber',
+                company: 'Tiger Analytics',
+                logoUrl: 'https://media.instahyre.com/images/profile/base/employer/14091/8765b29f06/Tiger_logo.webp',
+                division: 'Enterprise Data Science & Business Intelligence',
+                productLogoUrl: null,
+                shortRole: 'Data Science and Analytics Intern',
+                fullRole: 'Data Science and Analytics Intern',
+                period: 'April 2025 – June 2025',
+                duration: '3 Months • Internship',
+                isCurrent: false,
+                summary: 'Engineered predictive features and exploratory data pipelines across 5GB+ enterprise retail datasets using Python and SQL, paired with automated Power BI executive dashboards.',
+                metrics: [
+                    { value: '5GB+', label: 'Retail Datasets' },
+                    { value: '30% Faster', label: 'Exec Reporting' },
+                    { value: 'Python + SQL', label: 'Feature Pipelines' }
+                ],
+                skills: ['Python', 'SQL', 'Feature Engineering', 'Exploratory Data Analysis', 'Power BI', 'Retail Analytics'],
+                highlights: [
+                    {
+                        title: 'Large-Scale Retail Data Engineering',
+                        desc: 'Performed feature engineering and exploratory data analysis (EDA) on 5GB+ retail datasets using Python and SQL to uncover seasonal demand and inventory patterns.'
+                    },
+                    {
+                        title: 'Executive Power BI Dashboarding',
+                        desc: 'Designed interactive Power BI dashboards that reduced executive report generation time by 30% and significantly improved cross-team decision visibility.'
+                    }
+                ],
+                projectsAndArticles: [
+                    {
+                        name: 'Verified Internship Certificate',
+                        subtitle: 'Data Science & Analytics • April 2025 – June 2025 (3 Months)',
+                        primaryLabel: 'View Certificate',
+                        primaryIcon: 'fa-award',
+                        primaryUrl: 'img/Tiger-Analytics.png',
+                        primaryExternal: true,
+                        secondaryLabel: 'LinkedIn Post',
+                        secondaryIcon: 'fab fa-linkedin',
+                        secondaryUrl: 'https://www.linkedin.com/feed/update/urn:li:ugcPost:7358874089404469248/'
+                    }
+                ]
+            },
+            {
+                id: 'datavalley',
+                num: '03',
+                themeClass: 'is-sky',
+                company: 'DataValley',
+                logoUrl: 'https://s3.eu-west-1.wasabisys.com/datavalley-certificates/new%20lms%20images/logo_black_font.png',
+                division: 'Full-Stack Web Engineering',
+                productLogoUrl: null,
+                shortRole: 'Internship in Python Web Development',
+                fullRole: 'Internship in Python Web Development',
+                period: '2024 – 2025',
+                duration: '6 Months • Internship',
+                isCurrent: false,
+                summary: 'Built dynamic, database-driven web applications using Python, Flask, and Django—integrating clean RESTful backends with responsive HTML, CSS, and JavaScript interfaces.',
+                metrics: [
+                    { value: 'Flask & Django', label: 'Backend Stack' },
+                    { value: 'Full-Stack', label: 'REST API + UI' },
+                    { value: '6 Months', label: 'Engineering' }
+                ],
+                skills: ['Python', 'Flask', 'Django', 'HTML5', 'CSS3', 'JavaScript', 'REST APIs'],
+                highlights: [
+                    {
+                        title: 'Dynamic Python Web Applications',
+                        desc: 'Developed full-stack web applications using Python, Flask, and Django with clean MVC architecture, authentication flows, and structured relational persistence.'
+                    },
+                    {
+                        title: 'Responsive Frontend & API Integration',
+                        desc: 'Integrated HTML, CSS, and JavaScript interfaces with backend REST endpoints to create responsive, accessible, and user-friendly web experiences.'
+                    }
+                ],
+                projectsAndArticles: [
+                    {
+                        name: 'Verified Internship Credential',
+                        subtitle: 'Python Full-Stack Web Development • 2024 – 2025',
+                        primaryLabel: 'View Certificate PDF',
+                        primaryUrl: 'img/DV-1c02cd48-Tusha Rahul Bellamkonda_InternshipCertificate.pdf',
+                        primaryExternal: true,
+                        secondaryUrl: null
+                    }
+                ]
             }
         ];
 
-        let activeModalIdx = 2;
+        let activeModalIdx = 0;
 
         function renderLogoStrip(m, large = false) {
             const lgCls = large ? 'is-lg' : 'is-sm';
@@ -793,128 +793,38 @@
             `;
         }
 
-        function drawVerticalWigglePath() {
-            const shell = grid.parentElement;
-            if (!shell) return;
-            const svgEl = shell.querySelector('.exp-vtl-svg');
-            if (!svgEl) return;
-
-            const shellRect = shell.getBoundingClientRect();
-            if (shellRect.width < 10 || shellRect.height < 10) return;
-
-            // Hide custom SVG curve on mobile where CSS switches to single-column border-left
-            if (window.innerWidth <= 768) {
-                svgEl.innerHTML = '';
-                return;
-            }
-
-            const cards = Array.from(grid.querySelectorAll('.exp-mini-card'));
-            if (!cards.length) return;
-
-            const w = shellRect.width;
-            const h = shellRect.height;
-            const centerX = w / 2;
-
-            svgEl.setAttribute('viewBox', `0 0 ${w} ${h}`);
-            svgEl.style.width = `${w}px`;
-            svgEl.style.height = `${h}px`;
-
-            const points = cards.map((card) => {
-                const cardRect = card.getBoundingClientRect();
-                const dot = card.querySelector('.exp-wiggly-dot');
-                const dotRect = dot ? dot.getBoundingClientRect() : cardRect;
-                const isRight = card.closest('.exp-vtl-row')?.classList.contains('is-right');
-
-                const dotX = (dotRect.left - shellRect.left) + dotRect.width / 2;
-                const dotY = (dotRect.top - shellRect.top) + dotRect.height / 2;
-
-                // Inner side edge of card (where the curve exits toward the next alternating card)
-                const exitX = isRight
-                    ? (cardRect.left - shellRect.left)
-                    : (cardRect.right - shellRect.left);
-                const exitY = (cardRect.top - shellRect.top) + cardRect.height * 0.52;
-
-                return { dotX, dotY, exitX, exitY, isRight };
-            });
-
-            // 1. Lead-in curve from above center into first card's top-center dot
-            const p0 = points[0];
-            const leadStartX = centerX;
-            const leadStartY = Math.max(0, p0.dotY - 38);
-            const leadPath = `M ${leadStartX.toFixed(1)} ${leadStartY.toFixed(1)} C ${(leadStartX + (p0.dotX - leadStartX) * 0.55).toFixed(1)} ${leadStartY.toFixed(1)}, ${p0.dotX.toFixed(1)} ${(p0.dotY - 22).toFixed(1)}, ${p0.dotX.toFixed(1)} ${p0.dotY.toFixed(1)}`;
-
-            // 2. Solid S-curves connecting each card's inner edge to the next card's top-center dot
-            let connectorPaths = '';
-            for (let i = 0; i < points.length - 1; i++) {
-                const curr = points[i];
-                const next = points[i + 1];
-                const dx = next.dotX - curr.exitX;
-                const dy = next.dotY - curr.exitY;
-                const c1x = curr.exitX + dx * 0.45;
-                const c1y = curr.exitY + dy * 0.12;
-                const c2x = next.dotX;
-                const c2y = next.dotY - Math.max(28, dy * 0.55);
-
-                connectorPaths += `<path d="M ${curr.exitX.toFixed(1)} ${curr.exitY.toFixed(1)} C ${c1x.toFixed(1)} ${c1y.toFixed(1)}, ${c2x.toFixed(1)} ${c2y.toFixed(1)}, ${next.dotX.toFixed(1)} ${next.dotY.toFixed(1)}" fill="none" stroke="url(#expVGrad)" stroke-width="2.75" stroke-linecap="round" />`;
-            }
-
-            // 3. Trailing animated dashed curve exiting the last (current) card toward future
-            const last = points[points.length - 1];
-            const tailEndX = last.isRight ? centerX - 24 : centerX + 24;
-            const tailEndY = Math.min(h + 18, last.exitY + 62);
-            const tailPath = `M ${last.exitX.toFixed(1)} ${last.exitY.toFixed(1)} C ${(last.exitX + (tailEndX - last.exitX) * 0.55).toFixed(1)} ${(last.exitY + 12).toFixed(1)}, ${tailEndX.toFixed(1)} ${(tailEndY - 22).toFixed(1)}, ${tailEndX.toFixed(1)} ${tailEndY.toFixed(1)}`;
-
-            svgEl.innerHTML = `
-                <defs>
-                    <linearGradient id="expVGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                        <stop offset="0%" stop-color="#d99b43" stop-opacity="0.7" />
-                        <stop offset="50%" stop-color="#f59e0b" stop-opacity="0.95" />
-                        <stop offset="100%" stop-color="#f97316" stop-opacity="0.95" />
-                    </linearGradient>
-                </defs>
-                <path d="${leadPath}" fill="none" stroke="rgba(217, 155, 67, 0.55)" stroke-width="2.5" stroke-linecap="round" />
-                ${connectorPaths}
-                <path d="${tailPath}" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6 6" class="exp-wiggle-dash" />
-            `;
-        }
-
         function renderHorizontalTimeline() {
-            const shell = grid.parentElement;
-            let svgEl = shell.querySelector('.exp-vtl-svg');
-            if (!svgEl) {
-                svgEl = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-                svgEl.setAttribute('class', 'exp-vtl-svg');
-                svgEl.setAttribute('aria-hidden', 'true');
-                shell.insertBefore(svgEl, grid);
-            }
+            const stage = document.getElementById('expStackStage');
 
-            // Build alternating card rows (Right -> Left -> Right) matching wiggly reference
-            grid.innerHTML = MILESTONES.map((m, idx) => {
-                const side = idx % 2 === 0 ? 'is-right' : 'is-left';
-                return `
-                <div class="exp-vtl-row ${side}">
-                    <article class="exp-mini-card ${m.isCurrent ? 'is-current' : ''}" data-exp-idx="${idx}" tabindex="0" role="button" aria-label="Open experience dossier for ${m.company} — ${m.shortRole}">
+            grid.innerHTML = MILESTONES.map((m, idx) => `
+                <article class="exp-mini-card ${m.isCurrent ? 'is-current' : ''} exp-stack-pos-${idx}" data-exp-idx="${idx}" tabindex="0" role="button" aria-label="Open experience dossier for ${m.company} — ${m.shortRole}">
+                    <div class="exp-tl-marker ${m.isCurrent ? 'is-current' : ''}">
                         <span class="exp-wiggly-dot" aria-hidden="true">
                             ${m.isCurrent ? '<span class="exp-wiggly-dot-ping"></span>' : ''}
                             <span class="exp-wiggly-dot-core"></span>
                         </span>
-                        <div class="exp-mini-top">
-                            <span class="exp-mini-period">${m.period}</span>
-                            ${renderLogoStrip(m, false)}
-                        </div>
-                        <h3 class="exp-mini-role">${m.shortRole}</h3>
-                        <div class="exp-mini-company">
-                            ${m.company}${m.productLogoUrl ? ' <span class="exp-mini-wing">&bull; KonfigAI</span>' : ''}
-                        </div>
-                        <p class="exp-mini-desc">${m.summary}</p>
-                        <div class="exp-mini-footer">
-                            <span class="exp-mini-hint">View details <i class="fas fa-arrow-right"></i></span>
-                        </div>
-                    </article>
-                    <div class="exp-vtl-spacer" aria-hidden="true"></div>
-                </div>
-                `;
-            }).join('');
+                        <span class="exp-tl-date-text">${m.period}</span>
+                    </div>
+
+                    <div class="exp-mini-top">
+                        ${renderLogoStrip(m, false)}
+                        <span class="exp-mini-era">${m.isCurrent ? 'Present' : 'Past'}</span>
+                    </div>
+
+                    <h3 class="exp-mini-role">${m.shortRole}</h3>
+                    <div class="exp-mini-company">
+                        ${m.company}${m.productLogoUrl ? ' <span class="exp-mini-wing">&bull; KonfigAI</span>' : ''}
+                    </div>
+                    <p class="exp-mini-desc">${m.summary}</p>
+
+                    <div class="exp-mini-footer">
+                        <button type="button" class="exp-inspect-btn ${m.isCurrent ? 'is-current' : ''}" data-exp-idx="${idx}">
+                            <span>Inspect Full Dossier</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </article>
+            `).join('');
 
             grid.querySelectorAll('.exp-mini-card').forEach(card => {
                 const openFn = () => {
@@ -928,20 +838,20 @@
                         openFn();
                     }
                 });
+                if (stage) {
+                    card.addEventListener('mouseenter', () => stage.classList.add('is-fanned'));
+                }
             });
 
-            // Draw SVG curves after layout settles, and keep synced on resize / slide visibility
-            requestAnimationFrame(() => drawVerticalWigglePath());
-            if (document.fonts && document.fonts.ready) {
-                document.fonts.ready.then(() => requestAnimationFrame(drawVerticalWigglePath));
-            }
-            if (!shell.dataset.vtlObserved) {
-                shell.dataset.vtlObserved = '1';
-                if (typeof ResizeObserver !== 'undefined') {
-                    const ro = new ResizeObserver(() => requestAnimationFrame(drawVerticalWigglePath));
-                    ro.observe(shell);
-                }
-                window.addEventListener('resize', () => requestAnimationFrame(drawVerticalWigglePath));
+            if (stage && !stage.dataset.stackBound) {
+                stage.dataset.stackBound = '1';
+                stage.addEventListener('mouseleave', () => stage.classList.remove('is-fanned'));
+                stage.addEventListener('focusin', () => stage.classList.add('is-fanned'));
+                stage.addEventListener('focusout', (e) => {
+                    if (!stage.contains(e.relatedTarget)) {
+                        stage.classList.remove('is-fanned');
+                    }
+                });
             }
         }
 
@@ -1818,10 +1728,10 @@
                 '.carousel-stage',
                 '.project-carousel-controls',
                 '.exp-timeline-shell',
-                '.exp-wiggly-stage',
-                '.exp-vtl-shell',
-                '.exp-vtl-row',
+                '.exp-stack-stage',
+                '.exp-stack-deck',
                 '.exp-mini-card',
+                '.exp-inspect-btn',
                 '.exp-wiggly-dot',
                 '#expTimelineModal',
                 '.exp-tl-modal-topbar',
