@@ -793,70 +793,111 @@
             `;
         }
 
-        function renderHorizontalTimeline() {
-            // Build vertical wiggly SVG spine dynamically
-            // Each milestone gets a row: card on alternating sides, dot on spine
-            const CARD_H = 160;   // approx height per row in SVG coords
-            const SPINE_X = 300;  // SVG x of the vertical spine (for viewBox="0 0 600 N")
-            const totalH = MILESTONES.length * CARD_H + 80;
+        function drawVerticalWigglePath() {
+            const shell = grid.parentElement;
+            if (!shell) return;
+            const svgEl = shell.querySelector('.exp-vtl-svg');
+            if (!svgEl) return;
 
-            // Build SVG path: gently wiggly vertical line
-            let pathD = `M ${SPINE_X} 40`;
-            MILESTONES.forEach((_, i) => {
-                const y0 = 40 + i * CARD_H;
-                const y1 = y0 + CARD_H;
-                const wobble = (i % 2 === 0) ? 18 : -18;
-                pathD += ` C ${SPINE_X + wobble} ${y0 + 50}, ${SPINE_X - wobble} ${y1 - 50}, ${SPINE_X} ${y1}`;
+            const shellRect = shell.getBoundingClientRect();
+            if (shellRect.width < 10 || shellRect.height < 10) return;
+
+            // Hide custom SVG curve on mobile where CSS switches to single-column border-left
+            if (window.innerWidth <= 768) {
+                svgEl.innerHTML = '';
+                return;
+            }
+
+            const cards = Array.from(grid.querySelectorAll('.exp-mini-card'));
+            if (!cards.length) return;
+
+            const w = shellRect.width;
+            const h = shellRect.height;
+            const centerX = w / 2;
+
+            svgEl.setAttribute('viewBox', `0 0 ${w} ${h}`);
+            svgEl.style.width = `${w}px`;
+            svgEl.style.height = `${h}px`;
+
+            const points = cards.map((card) => {
+                const cardRect = card.getBoundingClientRect();
+                const dot = card.querySelector('.exp-wiggly-dot');
+                const dotRect = dot ? dot.getBoundingClientRect() : cardRect;
+                const isRight = card.closest('.exp-vtl-row')?.classList.contains('is-right');
+
+                const dotX = (dotRect.left - shellRect.left) + dotRect.width / 2;
+                const dotY = (dotRect.top - shellRect.top) + dotRect.height / 2;
+
+                // Inner side edge of card (where the curve exits toward the next alternating card)
+                const exitX = isRight
+                    ? (cardRect.left - shellRect.left)
+                    : (cardRect.right - shellRect.left);
+                const exitY = (cardRect.top - shellRect.top) + cardRect.height * 0.52;
+
+                return { dotX, dotY, exitX, exitY, isRight };
             });
 
-            // Dot Y positions
-            const dotYs = MILESTONES.map((_, i) => 40 + i * CARD_H);
+            // 1. Lead-in curve from above center into first card's top-center dot
+            const p0 = points[0];
+            const leadStartX = centerX;
+            const leadStartY = Math.max(0, p0.dotY - 38);
+            const leadPath = `M ${leadStartX.toFixed(1)} ${leadStartY.toFixed(1)} C ${(leadStartX + (p0.dotX - leadStartX) * 0.55).toFixed(1)} ${leadStartY.toFixed(1)}, ${p0.dotX.toFixed(1)} ${(p0.dotY - 22).toFixed(1)}, ${p0.dotX.toFixed(1)} ${p0.dotY.toFixed(1)}`;
 
-            // Inject SVG spine into shell (sibling of grid)
+            // 2. Solid S-curves connecting each card's inner edge to the next card's top-center dot
+            let connectorPaths = '';
+            for (let i = 0; i < points.length - 1; i++) {
+                const curr = points[i];
+                const next = points[i + 1];
+                const dx = next.dotX - curr.exitX;
+                const dy = next.dotY - curr.exitY;
+                const c1x = curr.exitX + dx * 0.45;
+                const c1y = curr.exitY + dy * 0.12;
+                const c2x = next.dotX;
+                const c2y = next.dotY - Math.max(28, dy * 0.55);
+
+                connectorPaths += `<path d="M ${curr.exitX.toFixed(1)} ${curr.exitY.toFixed(1)} C ${c1x.toFixed(1)} ${c1y.toFixed(1)}, ${c2x.toFixed(1)} ${c2y.toFixed(1)}, ${next.dotX.toFixed(1)} ${next.dotY.toFixed(1)}" fill="none" stroke="url(#expVGrad)" stroke-width="2.75" stroke-linecap="round" />`;
+            }
+
+            // 3. Trailing animated dashed curve exiting the last (current) card toward future
+            const last = points[points.length - 1];
+            const tailEndX = last.isRight ? centerX - 24 : centerX + 24;
+            const tailEndY = Math.min(h + 18, last.exitY + 62);
+            const tailPath = `M ${last.exitX.toFixed(1)} ${last.exitY.toFixed(1)} C ${(last.exitX + (tailEndX - last.exitX) * 0.55).toFixed(1)} ${(last.exitY + 12).toFixed(1)}, ${tailEndX.toFixed(1)} ${(tailEndY - 22).toFixed(1)}, ${tailEndX.toFixed(1)} ${tailEndY.toFixed(1)}`;
+
+            svgEl.innerHTML = `
+                <defs>
+                    <linearGradient id="expVGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#d99b43" stop-opacity="0.7" />
+                        <stop offset="50%" stop-color="#f59e0b" stop-opacity="0.95" />
+                        <stop offset="100%" stop-color="#f97316" stop-opacity="0.95" />
+                    </linearGradient>
+                </defs>
+                <path d="${leadPath}" fill="none" stroke="rgba(217, 155, 67, 0.55)" stroke-width="2.5" stroke-linecap="round" />
+                ${connectorPaths}
+                <path d="${tailPath}" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6 6" class="exp-wiggle-dash" />
+            `;
+        }
+
+        function renderHorizontalTimeline() {
             const shell = grid.parentElement;
             let svgEl = shell.querySelector('.exp-vtl-svg');
             if (!svgEl) {
                 svgEl = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
                 svgEl.setAttribute('class', 'exp-vtl-svg');
                 svgEl.setAttribute('aria-hidden', 'true');
-                svgEl.setAttribute('preserveAspectRatio', 'none');
                 shell.insertBefore(svgEl, grid);
             }
-            svgEl.setAttribute('viewBox', `0 0 600 ${totalH}`);
-            svgEl.style.height = `${totalH}px`;
-            svgEl.innerHTML = `
-                <defs>
-                    <linearGradient id="expVGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                        <stop offset="0%" stop-color="#d99b43" stop-opacity="0.5"/>
-                        <stop offset="60%" stop-color="#f59e0b" stop-opacity="0.9"/>
-                        <stop offset="100%" stop-color="#f97316" stop-opacity="0.6"/>
-                    </linearGradient>
-                </defs>
-                <!-- Solid path up to last node, then dashed extension -->
-                <path d="${pathD}" fill="none" stroke="url(#expVGrad)" stroke-width="2.5"
-                    stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
-                ${MILESTONES[MILESTONES.length - 1].isCurrent ? `
-                <path d="M ${SPINE_X} ${40 + (MILESTONES.length - 1) * CARD_H} L ${SPINE_X} ${totalH - 10}"
-                    fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 6"
-                    class="exp-wiggle-dash" vector-effect="non-scaling-stroke"/>
-                ` : ''}
-                ${dotYs.map((y, i) => {
-                    const m = MILESTONES[i];
-                    return `
-                    <circle cx="${SPINE_X}" cy="${y}" r="7" fill="#0b0e15" stroke="${m.isCurrent ? '#f97316' : '#f59e0b'}"
-                        stroke-width="2.5" vector-effect="non-scaling-stroke"/>
-                    <circle cx="${SPINE_X}" cy="${y}" r="3.2" fill="${m.isCurrent ? '#f97316' : '#fbbf24'}"/>
-                    ${m.isCurrent ? `<circle cx="${SPINE_X}" cy="${y}" r="10" fill="none" stroke="rgba(249,115,22,0.4)" stroke-width="1.5" vector-effect="non-scaling-stroke" class="exp-wiggle-dash"/>` : ''}
-                    `;
-                }).join('')}
-            `;
 
-            // Build card rows
+            // Build alternating card rows (Right -> Left -> Right) matching wiggly reference
             grid.innerHTML = MILESTONES.map((m, idx) => {
-                const side = idx % 2 === 0 ? 'is-left' : 'is-right';
+                const side = idx % 2 === 0 ? 'is-right' : 'is-left';
                 return `
                 <div class="exp-vtl-row ${side}">
                     <article class="exp-mini-card ${m.isCurrent ? 'is-current' : ''}" data-exp-idx="${idx}" tabindex="0" role="button" aria-label="Open experience dossier for ${m.company} — ${m.shortRole}">
+                        <span class="exp-wiggly-dot" aria-hidden="true">
+                            ${m.isCurrent ? '<span class="exp-wiggly-dot-ping"></span>' : ''}
+                            <span class="exp-wiggly-dot-core"></span>
+                        </span>
                         <div class="exp-mini-top">
                             <span class="exp-mini-period">${m.period}</span>
                             ${renderLogoStrip(m, false)}
@@ -888,6 +929,20 @@
                     }
                 });
             });
+
+            // Draw SVG curves after layout settles, and keep synced on resize / slide visibility
+            requestAnimationFrame(() => drawVerticalWigglePath());
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(() => requestAnimationFrame(drawVerticalWigglePath));
+            }
+            if (!shell.dataset.vtlObserved) {
+                shell.dataset.vtlObserved = '1';
+                if (typeof ResizeObserver !== 'undefined') {
+                    const ro = new ResizeObserver(() => requestAnimationFrame(drawVerticalWigglePath));
+                    ro.observe(shell);
+                }
+                window.addEventListener('resize', () => requestAnimationFrame(drawVerticalWigglePath));
+            }
         }
 
         function populateExpModal(idx) {

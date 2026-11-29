@@ -4863,29 +4863,27 @@ body:not(.slideshow-active) .gallery-track {
     animation: expDashAdvance 1.8s linear infinite;
 }
 
-/* Shell: relative container that holds the SVG spine + card rows */
+/* Shell: relative container that holds the SVG wiggly path + alternating card rows */
 .exp-vtl-shell {
     position: relative;
-    margin-top: 20px;
-    max-width: 900px;
-    margin-left: auto;
-    margin-right: auto;
+    margin: 14px auto 0;
+    padding: 26px 0 16px;
+    max-width: 920px;
 }
 
-/* SVG spine: absolutely positioned, centered */
+/* SVG wiggly curve: exact 1:1 overlay inside shell */
 .exp-vtl-svg {
     position: absolute;
     top: 0;
-    left: 50%;
-    transform: translateX(-50%);
+    left: 0;
     width: 100%;
-    max-width: 900px;
+    height: 100%;
     pointer-events: none;
     z-index: 1;
     overflow: visible;
 }
 
-/* Grid: stacked rows, one per milestone */
+/* Grid: stacked alternating rows, one per milestone */
 .exp-vtl-grid {
     position: relative;
     z-index: 2;
@@ -4898,10 +4896,14 @@ body:not(.slideshow-active) .gallery-track {
 .exp-vtl-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 0 56px;
+    gap: 0 84px;
     align-items: center;
-    min-height: 160px;
-    padding: 20px 0;
+    padding: 0;
+}
+
+/* Interlock alternating rows vertically so all 3 cards fit cleanly in one screen */
+.exp-vtl-row + .exp-vtl-row {
+    margin-top: -14px;
 }
 
 /* Left card: occupies left column, spacer on right */
@@ -4917,16 +4919,62 @@ body:not(.slideshow-active) .gallery-track {
 /* ---- Mini Cards ---- */
 .exp-mini-card {
     position: relative;
-    padding: 18px 16px 12px;
-    border-radius: 16px;
+    padding: 15px 16px 11px;
+    border-radius: 14px;
     background: #10131c;
-    border: 1px solid rgba(245, 158, 11, 0.24);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
+    border: 1px solid rgba(245, 158, 11, 0.26);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
     cursor: pointer;
     text-align: left;
     transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.22s ease, box-shadow 0.28s ease;
-    max-width: 400px;
+    max-width: 390px;
     width: 100%;
+}
+
+/* Top-center circular timeline dot anchored on each card */
+.exp-wiggly-dot {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #0b0e15;
+    border: 2.5px solid #f59e0b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 0 4px rgba(10, 12, 18, 0.92), 0 0 10px rgba(245, 158, 11, 0.45);
+    z-index: 3;
+}
+
+.exp-wiggly-dot-core {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #fbbf24;
+}
+
+.exp-mini-card.is-current .exp-wiggly-dot {
+    border-color: #f97316;
+    box-shadow: 0 0 0 4px rgba(10, 12, 18, 0.92), 0 0 14px rgba(249, 115, 22, 0.8);
+}
+
+.exp-mini-card.is-current .exp-wiggly-dot-core {
+    background: #f97316;
+}
+
+.exp-wiggly-dot-ping {
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    background: rgba(249, 115, 22, 0.45);
+    animation: expRingPing 1.9s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes expRingPing {
+    75%, 100% { transform: scale(1.9); opacity: 0; }
 }
 
 /* Left cards align right within their column, right cards align left */
@@ -5574,7 +5622,17 @@ body:not(.slideshow-active) .gallery-track {
     .exp-vtl-row {
         grid-template-columns: 1fr;
         min-height: auto;
-        padding: 14px 0;
+        padding: 10px 0;
+    }
+
+    .exp-vtl-row + .exp-vtl-row {
+        margin-top: 0;
+    }
+
+    .exp-wiggly-dot {
+        top: 22px;
+        left: -29px;
+        transform: translate(0, 0);
     }
 
     .exp-vtl-row.is-left .exp-mini-card,
