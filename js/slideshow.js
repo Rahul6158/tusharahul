@@ -34,8 +34,8 @@
     let isLocked = false;
     let lastSlideChangeTime = 0;
     let wheelQuietTimer = null;
-    const MIN_SLIDE_INTERVAL = 380; // Snappy, responsive interval between slide changes
-    const WHEEL_DELTA_THRESHOLD = 26; // Deliberate gesture threshold to ignore decaying inertia
+    const MIN_SLIDE_INTERVAL = 150; // Allow immediate consecutive scrolls while preventing same-tick double fire
+    const WHEEL_DELTA_THRESHOLD = 16; // Responsive threshold for deliberate scroll gestures
     let isSlideshowMode = true; // Default
     let slideElements = [];
     let touchStartX = 0;
@@ -521,15 +521,14 @@
         });
 
         // Smooth mouse wheel inside carousel: horizontal scrolls cycle cards, vertical wheel bubbles to slideshow
-        let wheelLock = false;
-        let wheelTimer = null;
+        let lastCarouselWheelTime = 0;
         let accumulatedDelta = 0;
-        const WHEEL_THRESHOLD = 30;
-        const WHEEL_COOLDOWN = 500;
+        const WHEEL_THRESHOLD = 18;
+        const WHEEL_COOLDOWN = 180;
 
         stage.addEventListener('wheel', (e) => {
             // ONLY intercept horizontal gestures (two-finger horizontal swipe on trackpad, or Shift + Wheel)
-            const isHorizontal = Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey;
+            const isHorizontal = Math.abs(e.deltaX) > Math.abs(e.deltaY) * 1.35 || e.shiftKey;
             if (!isHorizontal) {
                 // Allow vertical mouse wheel to bubble up to window so the page slides advance!
                 return;
@@ -541,30 +540,19 @@
             const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
             if (Math.abs(delta) < 4) return;
 
-            accumulatedDelta += delta;
-
-            if (wheelLock) {
-                // Absorb trackpad trailing momentum
-                clearTimeout(wheelTimer);
-                wheelTimer = setTimeout(() => {
-                    wheelLock = false;
-                    accumulatedDelta = 0;
-                }, 140);
+            const now = Date.now();
+            if (now - lastCarouselWheelTime < WHEEL_COOLDOWN) {
                 return;
             }
 
+            accumulatedDelta += delta;
+
             if (Math.abs(accumulatedDelta) >= WHEEL_THRESHOLD) {
-                wheelLock = true;
+                lastCarouselWheelTime = now;
                 const dir = accumulatedDelta > 0 ? 1 : -1;
                 accumulatedDelta = 0;
-
                 goTo(activeIndex + dir);
-
-                clearTimeout(wheelTimer);
-                wheelTimer = setTimeout(() => {
-                    wheelLock = false;
-                    accumulatedDelta = 0;
-                }, WHEEL_COOLDOWN);
+                resetAutoPlay();
             }
         }, { passive: false });
 
@@ -1104,20 +1092,39 @@
      */
     function goToSlide(targetIndex, direction = null) {
         if (!isSlideshowMode) return;
-        if (targetIndex < 0 || targetIndex >= slideElements.length) return;
-        if (targetIndex === currentIndex || isAnimating) return;
+        const total = slideElements.length;
+        if (total === 0) return;
+
+        // Wrap around seamlessly from last -> first and first -> last
+        if (targetIndex >= total) {
+            targetIndex = 0;
+            if (direction === null) direction = 1;
+        } else if (targetIndex < 0) {
+            targetIndex = total - 1;
+            if (direction === null) direction = -1;
+        }
+
+        if (targetIndex === currentIndex) return;
 
         if (direction === null) {
             direction = targetIndex > currentIndex ? 1 : -1;
+        }
+
+        // If interrupting an in-progress slide transition, clean up any other slides immediately
+        if (isAnimating && typeof gsap !== 'undefined') {
+            slideElements.forEach((s, idx) => {
+                gsap.killTweensOf(s);
+                if (idx !== currentIndex && idx !== targetIndex) {
+                    s.classList.remove('slide-active');
+                    gsap.set(s, { visibility: 'hidden', opacity: 0, yPercent: 0, boxShadow: 'none' });
+                }
+            });
         }
 
         isAnimating = true;
         isLocked = true;
         lastSlideChangeTime = Date.now();
         clearTimeout(wheelQuietTimer);
-        wheelQuietTimer = setTimeout(() => {
-            isLocked = false;
-        }, MIN_SLIDE_INTERVAL);
 
         // Pause WebGL ripples on hero when moving away to save CPU/GPU cycles
         if (typeof window.jQuery !== 'undefined') {
@@ -1136,14 +1143,19 @@
         const currentSlide = slideElements[currentIndex];
         const nextSlide = slideElements[targetIndex];
 
+        // Update index & UI immediately so rapid consecutive scrolls always advance from latest target
+        currentIndex = targetIndex;
+        updateSlideUI();
+
         // Failsafe: never let isAnimating/isLocked stay stuck even if a tab switch or frame drop occurs
         const failsafeTimer = setTimeout(() => {
             isAnimating = false;
             isLocked = false;
-        }, 680);
+        }, 440);
 
         const resumeActiveTracks = () => {
             clearTimeout(failsafeTimer);
+            isLocked = false;
             const activeId = slideElements[targetIndex] ? slideElements[targetIndex].id : '';
             window.dispatchEvent(new CustomEvent('slideshow:slideChanged', { detail: { id: activeId } }));
         };
@@ -1193,16 +1205,16 @@
                 // Smooth GPU-composited fade out of previous slide instead of expensive full-screen filter
                 tl.to(currentSlide, {
                     opacity: 0.3,
-                    duration: 0.46,
-                    ease: 'power3.out',
+                    duration: 0.36,
+                    ease: 'power2.out',
                     force3D: true
                 }, 0);
 
                 // Incoming slate slides UP smoothly over the previous slide, stacking physically on top
                 tl.to(nextSlide, {
                     yPercent: 0,
-                    duration: 0.46,
-                    ease: 'power3.out',
+                    duration: 0.36,
+                    ease: 'power2.out',
                     force3D: true
                 }, 0);
 
@@ -1243,16 +1255,16 @@
                 // Base slate restores full opacity as top slate slides away
                 tl.to(nextSlide, {
                     opacity: 1,
-                    duration: 0.46,
-                    ease: 'power3.out',
+                    duration: 0.36,
+                    ease: 'power2.out',
                     force3D: true
                 }, 0);
 
                 // Top slate slides DOWN off the viewport, smoothly revealing the previous slide underneath
                 tl.to(currentSlide, {
                     yPercent: 100,
-                    duration: 0.46,
-                    ease: 'power3.out',
+                    duration: 0.36,
+                    ease: 'power2.out',
                     force3D: true
                 }, 0);
             }
@@ -1291,10 +1303,10 @@
             nameEl.textContent = SLIDE_NAMES[currentIndex];
         }
         if (prevBtn) {
-            prevBtn.disabled = currentIndex === 0;
+            prevBtn.disabled = false;
         }
         if (nextBtn) {
-            nextBtn.disabled = currentIndex === slideElements.length - 1;
+            nextBtn.disabled = false;
         }
 
         // 3. Update Navbar Active Link
@@ -1359,6 +1371,7 @@
         }
 
         updateToggleButtonUI();
+        window.dispatchEvent(new Event('scroll'));
         if (savePreference) {
             localStorage.setItem('tusha_portfolio_mode_v2', 'slideshow');
         }
@@ -1406,10 +1419,52 @@
         }
 
         updateToggleButtonUI();
+        updateNormalNavScrollSpy();
         if (savePreference) {
             localStorage.setItem('tusha_portfolio_mode_v2', 'normal');
         }
     }
+
+    /**
+     * Highlight Active Navbar Link Based on Current Scroll Position (Normal Mode)
+     */
+    function updateNormalNavScrollSpy() {
+        if (isSlideshowMode) return;
+        const navLinks = document.querySelectorAll('.navbar-nav a.nav-link[href^="#"]');
+        if (!navLinks.length) return;
+
+        const triggerY = Math.min(220, window.innerHeight * 0.34);
+        const atBottom = (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 45);
+
+        let activeHash = '#home';
+        if (atBottom) {
+            activeHash = navLinks[navLinks.length - 1].getAttribute('href') || '#contact';
+        } else {
+            navLinks.forEach(link => {
+                const href = link.getAttribute('href');
+                if (!href || href === '#') return;
+                const sec = document.querySelector(href);
+                if (sec && sec.getBoundingClientRect().top <= triggerY) {
+                    activeHash = href;
+                }
+            });
+        }
+
+        navLinks.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === activeHash);
+        });
+    }
+
+    let navSpyRaf = null;
+    window.addEventListener('scroll', () => {
+        if (isSlideshowMode || navSpyRaf) return;
+        navSpyRaf = requestAnimationFrame(() => {
+            navSpyRaf = null;
+            updateNormalNavScrollSpy();
+        });
+    }, { passive: true });
+    window.addEventListener('load', updateNormalNavScrollSpy);
+    window.addEventListener('resize', updateNormalNavScrollSpy, { passive: true });
 
     /**
      * Toggle between Slideshow Mode and Normal Mode
@@ -1470,8 +1525,8 @@
                 if (e.deltaY < 0 && canScrollUp) return;
             }
 
-            // If horizontal gesture is dominant, let horizontal widgets handle it
-            if (Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey) {
+            // If dominant horizontal gesture, let horizontal widgets handle it
+            if (Math.abs(e.deltaX) > Math.abs(e.deltaY) * 1.5 || e.shiftKey) {
                 return;
             }
 
@@ -1481,35 +1536,19 @@
             const now = Date.now();
             const timeSinceLastChange = now - lastSlideChangeTime;
 
-            // MOMENTUM ABSORPTION SHIELD:
-            // If we are currently animating, cooling down, or already locked:
-            // We ABSORB all incoming wheel events and EXTEND the quiet timer.
-            // This guarantees that trackpad inertia or fast continuous mouse wheel rolling
-            // can NEVER leak past a transition and trigger subsequent slides!
-            if (isAnimating || isLocked || timeSinceLastChange < MIN_SLIDE_INTERVAL) {
-                clearTimeout(wheelQuietTimer);
-                wheelQuietTimer = setTimeout(() => {
-                    isLocked = false;
-                }, 140); // 140ms quiet window for snappy responsiveness
+            // Ignore only within the brief 150ms inertia buffer; allow immediate next-slide scroll even mid-glide
+            if (timeSinceLastChange < MIN_SLIDE_INTERVAL) {
                 return;
             }
 
-            // Threshold: require a deliberate, intentional scroll gesture (filters micro-jitters & small residual movements)
+            // Threshold: require a deliberate scroll gesture (filters micro-jitters)
             if (Math.abs(e.deltaY) < WHEEL_DELTA_THRESHOLD) {
                 return;
             }
 
-            // Deliberate gesture confirmed: lock immediately and record timestamp
-            isLocked = true;
             lastSlideChangeTime = now;
 
-            // Keep resetting the quiet timer while this gesture's events continue to fire
-            clearTimeout(wheelQuietTimer);
-            wheelQuietTimer = setTimeout(() => {
-                isLocked = false;
-            }, 140);
-
-            // One Deliberate Scroll = Exactly One Slide!
+            // One Deliberate Scroll = Exactly One Slide (wraps around seamlessly)
             if (e.deltaY > 0) {
                 goToSlide(currentIndex + 1, 1);
             } else {
@@ -1605,19 +1644,13 @@
             const now = Date.now();
             if (e.key === 'ArrowDown' || e.key === 'PageDown' || (e.key === ' ' && !e.target.matches('input, textarea, button'))) {
                 e.preventDefault();
-                if (isAnimating || isLocked || (now - lastSlideChangeTime < 700)) return;
+                if (isAnimating || (now - lastSlideChangeTime < 260)) return;
                 lastSlideChangeTime = now;
-                isLocked = true;
-                clearTimeout(wheelQuietTimer);
-                wheelQuietTimer = setTimeout(() => { isLocked = false; }, 700);
                 goToSlide(currentIndex + 1, 1);
             } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
                 e.preventDefault();
-                if (isAnimating || isLocked || (now - lastSlideChangeTime < 700)) return;
+                if (isAnimating || (now - lastSlideChangeTime < 260)) return;
                 lastSlideChangeTime = now;
-                isLocked = true;
-                clearTimeout(wheelQuietTimer);
-                wheelQuietTimer = setTimeout(() => { isLocked = false; }, 700);
                 goToSlide(currentIndex - 1, -1);
             }
         });

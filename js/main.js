@@ -30,14 +30,46 @@
     });
     
     
-    // Sticky Navbar
+    // Sticky Navbar + Scrollspy Active Link Highlighting (Normal Scroll Mode)
+    function updateActiveNavOnScroll() {
+        if (document.body.classList.contains('slideshow-active')) return;
+        const navLinks = document.querySelectorAll('.navbar-nav a.nav-link[href^="#"]');
+        if (!navLinks.length) return;
+
+        const scrollPos = window.scrollY + Math.min(220, window.innerHeight * 0.32);
+        const atBottom = (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 40);
+
+        let activeHash = '#home';
+        if (atBottom) {
+            const lastLink = navLinks[navLinks.length - 1];
+            activeHash = lastLink.getAttribute('href') || '#contact';
+        } else {
+            navLinks.forEach(link => {
+                const href = link.getAttribute('href');
+                if (!href || href === '#') return;
+                const sec = document.querySelector(href);
+                if (sec && sec.offsetTop <= scrollPos) {
+                    activeHash = href;
+                }
+            });
+        }
+
+        navLinks.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === activeHash);
+        });
+    }
+
     $(window).scroll(function () {
         if ($(this).scrollTop() > 0) {
             $('.navbar').addClass('nav-sticky');
         } else {
             $('.navbar').removeClass('nav-sticky');
         }
+        updateActiveNavOnScroll();
     });
+
+    $(window).on('load', updateActiveNavOnScroll);
+    updateActiveNavOnScroll();
     
     
     // Smooth scrolling on the navbar links
