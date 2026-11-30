@@ -426,9 +426,9 @@ body.slideshow-active .about-img,
     position: relative !important;
     border-radius: 18px !important;
     overflow: hidden !important;
-    border: 1px solid rgba(255, 255, 255, 0.12) !important;
-    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6), 0 0 25px rgba(255, 107, 53, 0.18) !important;
-    background: #14171f !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
 }
 
 body.slideshow-active .about-img img,
@@ -4866,7 +4866,9 @@ body:not(.slideshow-active) .gallery-track {
    CENTERED STACKED TIMELINE DECK (Recent on Top, Fans Out on Hover)
    ============================================================ */
 @keyframes expDashAdvance {
-    to { stroke-dashoffset: -28; }
+    to {
+        stroke-dashoffset: -28;
+    }
 }
 
 .exp-stack-stage {
@@ -5032,6 +5034,7 @@ body:not(.slideshow-active) .gallery-track {
     font-weight: 800;
     background: linear-gradient(90deg, #60a5fa 0%, #fbbf24 52%, #fb923c 100%);
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
     border-bottom: 2px solid #f59e0b;
     filter: drop-shadow(0 0 10px rgba(249, 115, 22, 0.45));
@@ -5076,7 +5079,35 @@ body:not(.slideshow-active) .gallery-track {
 }
 
 @keyframes expRingPing {
-    75%, 100% { transform: scale(1.9); opacity: 0; }
+
+    75%,
+    100% {
+        transform: scale(1.9);
+        opacity: 0;
+    }
+}
+
+/* Company-Branded Card Gradients (Dark Mode — Vibrant) */
+/* Tabner Inc. x KonfigAI — Vibrant Blue & Purple */
+.exp-mini-card.is-orange,
+.exp-mini-card.is-current {
+    background: linear-gradient(135deg, #172554 0%, #312e81 52%, #4c1d95 100%);
+    border: 1.5px solid rgba(129, 140, 248, 0.72);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), 0 0 30px rgba(99, 102, 241, 0.34);
+}
+
+/* Tiger Analytics — Vibrant Orange */
+.exp-mini-card.is-amber {
+    background: linear-gradient(135deg, #431407 0%, #7c2d12 55%, #9a3412 100%);
+    border: 1.5px solid rgba(251, 146, 60, 0.62);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55), 0 0 24px rgba(249, 115, 22, 0.24);
+}
+
+/* DataValley — Vibrant Red */
+.exp-mini-card.is-sky {
+    background: linear-gradient(135deg, #450a0a 0%, #7f1d1d 55%, #991b1b 100%);
+    border: 1.5px solid rgba(248, 113, 113, 0.58);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55), 0 0 24px rgba(239, 68, 68, 0.22);
 }
 
 /* Present Card: Vibrant True-Color + Cool Blue-Gray & Luminous Shine */
@@ -5323,8 +5354,13 @@ body:not(.slideshow-active) .gallery-track {
 }
 
 @keyframes modalFadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
 }
 
 .exp-tl-modal-card {
@@ -5354,8 +5390,15 @@ body:not(.slideshow-active) .gallery-track {
 }
 
 @keyframes modalPopIn {
-    from { opacity: 0; transform: translateY(10px) scale(0.985); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.985);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
 }
 
 .exp-tl-modal-topbar {
@@ -5618,9 +5661,17 @@ body:not(.slideshow-active) .gallery-track {
     line-height: 1.46;
 }
 
-.exp-modal-summary-box.is-sky { border-left-color: #0ea5e9; }
-.exp-modal-summary-box.is-amber { border-left-color: #f59e0b; }
-.exp-modal-summary-box.is-orange { border-left-color: #f97316; }
+.exp-modal-summary-box.is-sky {
+    border-left-color: #0ea5e9;
+}
+
+.exp-modal-summary-box.is-amber {
+    border-left-color: #f59e0b;
+}
+
+.exp-modal-summary-box.is-orange {
+    border-left-color: #f97316;
+}
 
 .exp-modal-section-heading {
     font-family: 'JetBrains Mono', monospace;
@@ -5848,4 +5899,946 @@ body:not(.slideshow-active) .gallery-track {
     .exp-tl-modal-label {
         display: none;
     }
+}
+
+/* ============================================================
+   SOOTHING LIGHT THEME TOGGLE & WARM ALABASTER PALETTE
+   ============================================================ */
+.theme-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    margin-right: 10px;
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: var(--text-primary);
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    outline: none;
+    user-select: none;
+}
+
+.theme-toggle-btn i {
+    color: #fbbf24;
+    font-size: 0.9rem;
+}
+
+.theme-toggle-btn:hover {
+    background: rgba(251, 191, 36, 0.14);
+    border-color: rgba(251, 191, 36, 0.55);
+    transform: translateY(-1px);
+}
+
+body.slideshow-active #themeToggleBtn {
+    position: fixed !important;
+    top: 14px !important;
+    right: 204px !important;
+    z-index: 9999 !important;
+    margin-right: 0 !important;
+    padding: 7px 14px !important;
+    border-radius: 999px !important;
+    background: rgba(18, 22, 32, 0.92) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid rgba(251, 191, 36, 0.38) !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.65), 0 0 12px rgba(251, 191, 36, 0.2) !important;
+    color: #ffffff !important;
+    font-size: 0.82rem !important;
+}
+
+@media (max-width: 576px) {
+    body.slideshow-active #themeToggleBtn {
+        right: 176px !important;
+        padding: 7px 11px !important;
+    }
+
+    body.slideshow-active #themeToggleBtn .theme-label-text {
+        display: none;
+    }
+}
+
+/* ---------- Professional Executive Light Theme (60-30-10: Slate-White, Crisp Ink & Burnt-Amber Accent; Hero Untouched) ---------- */
+html.light-theme,
+body.light-theme {
+    --primary-bg: #f8fafc;
+    --secondary-bg: #f1f5f9;
+    --card-bg: #ffffff;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --accent-primary: #c2410c;
+    --accent-secondary: #d97706;
+    background-color: #f8fafc !important;
+    color: #0f172a !important;
+}
+
+/* Vibrant daylight surfaces with rich ambient washes (Hero untouched) */
+body.light-theme .about-section,
+body.light-theme .projects-section,
+body.light-theme .articles-section,
+body.light-theme .contact-section {
+    background-color: #eef2ff !important;
+    background-image:
+        radial-gradient(circle at 12% 16%, rgba(99, 102, 241, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 88% 84%, rgba(249, 115, 22, 0.15) 0%, transparent 46%),
+        linear-gradient(155deg, #f8faff 0%, #eef2ff 55%, #e8eeff 100%) !important;
+    border-top: 1px solid rgba(99, 102, 241, 0.16);
+    color: #0f172a !important;
+}
+
+body.light-theme .experience-section,
+body.light-theme .skills-section,
+body.light-theme .certificates-section {
+    background-color: #eaeefc !important;
+    background-image:
+        radial-gradient(circle at 86% 18%, rgba(139, 92, 246, 0.16) 0%, transparent 46%),
+        radial-gradient(circle at 14% 82%, rgba(245, 158, 11, 0.15) 0%, transparent 46%),
+        linear-gradient(155deg, #f3f0ff 0%, #eaeefc 55%, #e3e8ff 100%) !important;
+    border-top: 1px solid rgba(99, 102, 241, 0.16);
+    color: #0f172a !important;
+}
+
+body.light-theme .section-title {
+    background: linear-gradient(135deg, #0f172a 15%, #4f46e5 58%, #ea580c 100%) !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+}
+
+body.light-theme .section-title::after {
+    background: linear-gradient(90deg, #4f46e5, #f97316) !important;
+    box-shadow: 0 2px 10px rgba(79, 70, 229, 0.35) !important;
+}
+
+body.light-theme .section-subtitle {
+    color: #475569 !important;
+}
+
+/* Navbar: transparent over Hero, clean frosted white-slate glass when scrolled */
+.navbar:not(.nav-sticky) {
+    background: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border-bottom: none !important;
+    box-shadow: none !important;
+}
+
+body:not(.light-theme) .navbar.nav-sticky {
+    background: rgba(7, 9, 15, 0.88) !important;
+    backdrop-filter: blur(14px) !important;
+    -webkit-backdrop-filter: blur(14px) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45) !important;
+}
+
+body.light-theme .navbar.nav-sticky {
+    background: linear-gradient(90deg, rgba(224, 231, 255, 0.9) 0%, rgba(238, 242, 255, 0.9) 55%, rgba(255, 237, 213, 0.9) 100%) !important;
+    backdrop-filter: blur(18px) saturate(165%) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(165%) !important;
+    border-bottom: 1.5px solid rgba(99, 102, 241, 0.25) !important;
+    box-shadow: 0 8px 28px rgba(79, 70, 229, 0.14) !important;
+}
+
+body.light-theme .navbar-nav .nav-link::after {
+    background: #c2410c !important;
+}
+
+body.light-theme .navbar:not(.nav-sticky) .navbar-nav .nav-link {
+    color: rgba(248, 250, 252, 0.92) !important;
+}
+
+body.light-theme .navbar:not(.nav-sticky) .navbar-nav .nav-link:hover,
+body.light-theme .navbar:not(.nav-sticky) .navbar-nav .nav-link.active {
+    color: #fbbf24 !important;
+}
+
+body.light-theme .navbar:not(.nav-sticky) .mode-toggle-btn,
+body.light-theme .navbar:not(.nav-sticky) .theme-toggle-btn {
+    background: rgba(15, 23, 42, 0.72) !important;
+    border: 1px solid rgba(255, 255, 255, 0.24) !important;
+    color: #f8fafc !important;
+}
+
+body.light-theme .navbar:not(.nav-sticky) .theme-toggle-btn i {
+    color: #fbbf24 !important;
+}
+
+body.light-theme .navbar.nav-sticky .navbar-nav .nav-link {
+    color: #334155 !important;
+    font-weight: 600 !important;
+}
+
+body.light-theme .navbar.nav-sticky .navbar-nav .nav-link:hover,
+body.light-theme .navbar.nav-sticky .navbar-nav .nav-link.active {
+    color: #c2410c !important;
+}
+
+body.light-theme .navbar.nav-sticky .navbar-toggler {
+    border-color: #cbd5e1 !important;
+}
+
+body.light-theme .navbar.nav-sticky .navbar-toggler-icon {
+    filter: invert(1) brightness(0.28);
+}
+
+body.light-theme .navbar.nav-sticky .mode-toggle-btn,
+body.light-theme .navbar.nav-sticky .theme-toggle-btn {
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    color: #0f172a !important;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06) !important;
+}
+
+body.light-theme .navbar.nav-sticky .theme-toggle-btn i {
+    color: #c2410c !important;
+}
+
+/* Floating Slideshow Controls */
+body.light-theme.slideshow-active #home.slide-active ~ #portfolioModeToggle,
+body.light-theme.slideshow-active #home.slide-active ~ #themeToggleBtn {
+    background: rgba(15, 23, 42, 0.88) !important;
+    color: #ffffff !important;
+}
+
+body.light-theme.slideshow-active #portfolioModeToggle,
+body.light-theme.slideshow-active #themeToggleBtn {
+    background: rgba(255, 255, 255, 0.94) !important;
+    border: 1px solid #cbd5e1 !important;
+    color: #0f172a !important;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08) !important;
+}
+
+body.light-theme .slideshow-bottom-bar {
+    background: rgba(255, 255, 255, 0.94) !important;
+    border-top: 1px solid #e2e8f0 !important;
+    color: #0f172a !important;
+}
+
+body.light-theme .slideshow-slide-name,
+body.light-theme .current-slide-num,
+body.light-theme .slideshow-nav-btn {
+    color: #0f172a !important;
+}
+
+body.light-theme .slideshow-nav-btn {
+    background: #f1f5f9 !important;
+    border-color: #cbd5e1 !important;
+}
+
+body.light-theme .slideshow-dot-item {
+    background: #cbd5e1 !important;
+}
+
+body.light-theme .slideshow-dot-item.active {
+    background: #c2410c !important;
+    box-shadow: none !important;
+}
+
+body.light-theme .slideshow-dot-tooltip {
+    background: #0f172a !important;
+    color: #ffffff !important;
+    border: none !important;
+}
+
+/* About Section */
+body.light-theme .about-img {
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+}
+
+body.light-theme .about-text,
+body.light-theme .about-list li {
+    color: #334155 !important;
+}
+
+body.light-theme .about-text.lead {
+    color: #0f172a !important;
+}
+
+body.light-theme .about-list li i {
+    color: #c2410c !important;
+}
+
+body.light-theme .about-text .text-highlight {
+    color: #c2410c !important;
+    font-weight: 700;
+}
+
+body.light-theme a.text-highlight {
+    text-decoration: underline !important;
+    text-decoration-color: rgba(194, 65, 12, 0.4) !important;
+    text-underline-offset: 3px;
+}
+
+body.light-theme a.text-highlight:hover {
+    color: #9a3412 !important;
+    text-decoration-color: #9a3412 !important;
+}
+
+/* Experience Section (Vibrant Company-Branded Gradients in Light Mode) */
+body.light-theme .exp-mini-card {
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.7) !important;
+    filter: none !important;
+}
+
+/* Tabner Inc. x KonfigAI — Vibrant Blue & Purple Gradient */
+body.light-theme .exp-mini-card.is-orange,
+body.light-theme .exp-mini-card.is-current {
+    background: linear-gradient(135deg, #dbeafe 0%, #c7d2fe 48%, #e9d5ff 100%) !important;
+    border: 2px solid #4f46e5 !important;
+    box-shadow: 0 18px 42px rgba(79, 70, 229, 0.24), 0 6px 18px rgba(139, 92, 246, 0.16) !important;
+}
+
+/* Tiger Analytics — Vibrant Orange Gradient */
+body.light-theme .exp-mini-card.is-amber {
+    background: linear-gradient(135deg, #ffedd5 0%, #fed7aa 52%, #fdba74 100%) !important;
+    border: 2px solid #ea580c !important;
+    box-shadow: 0 16px 36px rgba(234, 88, 12, 0.22), 0 4px 14px rgba(249, 115, 22, 0.14) !important;
+}
+
+/* DataValley — Vibrant Red Gradient */
+body.light-theme .exp-mini-card.is-sky {
+    background: linear-gradient(135deg, #fee2e2 0%, #fecaca 52%, #fca5a5 100%) !important;
+    border: 2px solid #dc2626 !important;
+    box-shadow: 0 16px 36px rgba(220, 38, 38, 0.2), 0 4px 14px rgba(239, 68, 68, 0.14) !important;
+}
+
+body.light-theme .exp-mini-card:hover {
+    filter: none !important;
+}
+
+body.light-theme .exp-mini-role { color: #0f172a !important; }
+body.light-theme .exp-mini-company { color: #334155 !important; }
+body.light-theme .exp-mini-wing { color: #c2410c !important; }
+body.light-theme .exp-mini-desc { color: #475569 !important; }
+
+body.light-theme .exp-tl-date-text {
+    color: #64748b !important;
+    text-shadow: none !important;
+    border-bottom-color: #cbd5e1 !important;
+}
+
+body.light-theme .exp-tl-marker.is-current .exp-tl-date-text {
+    background: none !important;
+    -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
+    -webkit-text-fill-color: #c2410c !important;
+    color: #c2410c !important;
+    border-bottom-color: #d97706 !important;
+    filter: none !important;
+}
+
+body.light-theme .exp-wiggly-dot {
+    background: #ffffff !important;
+    border-color: #94a3b8 !important;
+    box-shadow: 0 0 0 4px #f1f5f9 !important;
+}
+
+body.light-theme .exp-mini-card.is-current .exp-wiggly-dot {
+    border-color: #d97706 !important;
+    box-shadow: 0 0 0 4px #f1f5f9 !important;
+}
+
+body.light-theme .exp-inspect-btn {
+    background: #f1f5f9 !important;
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+}
+
+body.light-theme .exp-inspect-btn.is-current,
+body.light-theme .exp-mini-card:hover .exp-inspect-btn {
+    background: #0f172a !important;
+    border-color: #0f172a !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16) !important;
+}
+
+/* Experience Modal */
+body.light-theme .exp-tl-modal-card {
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+}
+
+body.light-theme .exp-tl-modal-topbar,
+body.light-theme .exp-modal-panel,
+body.light-theme .exp-modal-summary-box,
+body.light-theme .exp-modal-metric-tile {
+    background: #f8fafc !important;
+    border-color: #e2e8f0 !important;
+    color: #0f172a !important;
+}
+
+body.light-theme .exp-modal-highlight-item,
+body.light-theme .exp-modal-project-card,
+body.light-theme .exp-tl-modal-nav-btn,
+body.light-theme .exp-tl-modal-close {
+    background: #ffffff !important;
+    border-color: #e2e8f0 !important;
+    color: #0f172a !important;
+}
+
+body.light-theme .exp-tl-modal-nav-btn:hover {
+    background: #f1f5f9 !important;
+    border-color: #94a3b8 !important;
+    color: #0f172a !important;
+}
+
+body.light-theme .exp-tl-modal-counter {
+    background: #fff7ed !important;
+    border-color: #fed7aa !important;
+    color: #c2410c !important;
+}
+
+body.light-theme .exp-tl-modal-label,
+body.light-theme .exp-logo-x { color: #64748b !important; }
+
+body.light-theme .exp-period-badge.is-orange,
+body.light-theme .exp-period-badge.is-amber,
+body.light-theme .exp-period-badge.is-sky {
+    background: #f1f5f9 !important;
+    border-color: #cbd5e1 !important;
+    color: #334155 !important;
+}
+
+body.light-theme .exp-active-role-pill {
+    background: #c2410c !important;
+    color: #ffffff !important;
+}
+
+body.light-theme .exp-modal-skill-chip {
+    background: #f1f5f9 !important;
+    border-color: #e2e8f0 !important;
+    color: #334155 !important;
+}
+
+body.light-theme .exp-deliverable-num {
+    background: #fff7ed !important;
+    color: #c2410c !important;
+}
+
+body.light-theme .exp-modal-link-btn.is-primary {
+    background: #0f172a !important;
+    color: #ffffff !important;
+}
+
+body.light-theme .exp-modal-link-btn.is-secondary {
+    background: #f8fafc !important;
+    border-color: #cbd5e1 !important;
+    color: #334155 !important;
+}
+
+body.light-theme .exp-tl-modal-company,
+body.light-theme .exp-modal-project-title,
+body.light-theme .exp-modal-highlight-item strong { color: #0f172a !important; }
+
+body.light-theme .exp-tl-modal-role,
+body.light-theme .exp-modal-section-heading,
+body.light-theme .exp-modal-metric-val { color: #c2410c !important; }
+
+body.light-theme .exp-modal-highlight-item p,
+body.light-theme .exp-modal-project-sub,
+body.light-theme .exp-tl-modal-division,
+body.light-theme .exp-modal-metric-lbl,
+body.light-theme .exp-tl-modal-duration { color: #475569 !important; }
+
+/* Projects & Articles Stacked Carousels (Vibrant) */
+body.light-theme .project-stacked-card {
+    background: linear-gradient(155deg, #ffffff 0%, #e0e7ff 100%) !important;
+    border: 1.5px solid rgba(79, 70, 229, 0.42) !important;
+    border-top: 4px solid #4f46e5 !important;
+    box-shadow: 0 18px 42px rgba(79, 70, 229, 0.18), 0 6px 18px rgba(15, 23, 42, 0.06) !important;
+}
+
+body.light-theme .project-stacked-card .project-card-content {
+    background: linear-gradient(180deg, #ffffff 0%, #eef2ff 100%) !important;
+}
+
+body.light-theme .project-stacked-card:not(.is-active) {
+    background: #dbeafe !important;
+}
+
+body.light-theme .project-stacked-card:not(.is-active) .project-card-content {
+    background: linear-gradient(180deg, #e0e7ff 0%, #c7d2fe 100%) !important;
+}
+
+body.light-theme .project-stacked-card::after {
+    background: rgba(199, 210, 254, 0.42) !important;
+}
+
+body.light-theme .project-card-banner {
+    background: linear-gradient(135deg, #c7d2fe 0%, #ffedd5 100%) !important;
+    border-bottom-color: rgba(79, 70, 229, 0.2) !important;
+}
+
+body.light-theme .project-banner-expand-btn {
+    background: rgba(255, 255, 255, 0.94) !important;
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+}
+
+body.light-theme .project-card-number {
+    background: rgba(255, 255, 255, 0.95) !important;
+    color: #334155 !important;
+    border-color: #cbd5e1 !important;
+}
+
+body.light-theme .project-stacked-card.is-active .project-card-number,
+body.light-theme .article-stacked-card.is-active .project-card-number {
+    background: #c2410c !important;
+    color: #ffffff !important;
+    border-color: #c2410c !important;
+    box-shadow: none !important;
+}
+
+body.light-theme .project-stacked-card h2,
+body.light-theme .article-stacked-card h2 {
+    color: #0f172a !important;
+}
+
+body.light-theme .project-stacked-card .project-card-tech,
+body.light-theme .article-stacked-card .project-card-tech {
+    color: #c2410c !important;
+    font-weight: 600 !important;
+}
+
+body.light-theme .project-stacked-card p.project-card-desc,
+body.light-theme .article-stacked-card p.project-card-desc {
+    color: #475569 !important;
+    opacity: 1 !important;
+}
+
+body.light-theme .project-card-btn-primary {
+    background: #0f172a !important;
+    color: #ffffff !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+}
+
+body.light-theme .project-card-btn-primary:hover {
+    background: #c2410c !important;
+    color: #ffffff !important;
+    transform: translateY(-1px);
+}
+
+body.light-theme .project-card-btn-secondary {
+    background: #f8fafc !important;
+    color: #334155 !important;
+    border: 1px solid #cbd5e1 !important;
+}
+
+body.light-theme .project-card-btn-secondary:hover {
+    background: #e2e8f0 !important;
+    color: #0f172a !important;
+}
+
+body.light-theme .project-carousel-btn,
+body.light-theme .project-nav-btn,
+body.light-theme .project-dot {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06) !important;
+}
+
+body.light-theme .project-nav-btn:hover,
+body.light-theme .project-carousel-btn:hover {
+    background: #0f172a !important;
+    color: #ffffff !important;
+    border-color: #0f172a !important;
+}
+
+body.light-theme .project-dot.active {
+    background: #c2410c !important;
+    border-color: #c2410c !important;
+}
+
+body.light-theme .article-stacked-card {
+    background-color: #eef2ff !important;
+    border: 2px solid rgba(124, 58, 237, 0.48) !important;
+    border-top: 4px solid #7c3aed !important;
+    box-shadow: 0 18px 42px rgba(124, 58, 237, 0.18) !important;
+}
+
+body.light-theme .article-stacked-card .project-card-content {
+    background: transparent !important;
+}
+
+body.light-theme .article-stacked-card::before {
+    background: linear-gradient(to top, rgba(255, 255, 255, 0.98) 0%, rgba(238, 242, 255, 0.94) 36%, rgba(238, 242, 255, 0.55) 50%, transparent 64%) !important;
+}
+
+body.light-theme .article-stacked-card::after {
+    background: rgba(199, 210, 254, 0.35) !important;
+    opacity: 0.14 !important;
+}
+
+body.light-theme .article-stacked-card.is-active::after {
+    opacity: 0 !important;
+}
+
+/* Skills Section (Vibrant Tri-Tone Indigo, Orange & Violet Cards) */
+body.light-theme .skill-rect-card {
+    background: linear-gradient(145deg, #eef2ff 0%, #c7d2fe 100%) !important;
+    border: 1.5px solid rgba(79, 70, 229, 0.38) !important;
+    border-left: 4px solid #4f46e5 !important;
+    box-shadow: 0 10px 24px rgba(79, 70, 229, 0.12) !important;
+}
+
+body.light-theme .skill-rect-card:nth-child(3n+2) {
+    background: linear-gradient(145deg, #fff7ed 0%, #fed7aa 100%) !important;
+    border-color: rgba(234, 88, 12, 0.38) !important;
+    border-left: 4px solid #ea580c !important;
+    box-shadow: 0 10px 24px rgba(234, 88, 12, 0.12) !important;
+}
+
+body.light-theme .skill-rect-card:nth-child(3n+3) {
+    background: linear-gradient(145deg, #faf5ff 0%, #e9d5ff 100%) !important;
+    border-color: rgba(124, 58, 237, 0.38) !important;
+    border-left: 4px solid #7c3aed !important;
+    box-shadow: 0 10px 24px rgba(124, 58, 237, 0.12) !important;
+}
+
+body.light-theme .skill-rect-name { color: #0f172a !important; }
+body.light-theme .skill-rect-badge,
+body.light-theme .skill-proj-label { color: #334155 !important; }
+body.light-theme .skill-proj-name { color: #4338ca !important; font-weight: 700 !important; }
+body.light-theme .skill-rect-card:nth-child(3n+2) .skill-proj-name { color: #c2410c !important; }
+body.light-theme .skill-rect-card:nth-child(3n+3) .skill-proj-name { color: #6d28d9 !important; }
+
+body.light-theme .skill-rect-icon-wrap {
+    background: rgba(255, 255, 255, 0.92) !important;
+    border-color: rgba(15, 23, 42, 0.1) !important;
+}
+
+body.light-theme .skill-rect-icon-wrap img[style*="invert(1)"],
+body.light-theme .skill-card-git .skill-rect-icon-wrap img {
+    filter: none !important;
+}
+
+body.light-theme .skill-card-django .skill-rect-icon-wrap img {
+    filter: invert(1) !important;
+}
+
+body.light-theme .skill-rect-project-bar {
+    background: rgba(255, 255, 255, 0.55) !important;
+    border-top-color: rgba(15, 23, 42, 0.08) !important;
+}
+
+/* Certificates Section (Vibrant Indigo-to-Peach Cards) */
+body.light-theme .cert-marquee-card {
+    background: linear-gradient(150deg, #ffffff 0%, #e0e7ff 62%, #ffedd5 100%) !important;
+    border: 1.5px solid rgba(79, 70, 229, 0.35) !important;
+    border-top: 4px solid #4f46e5 !important;
+    box-shadow: 0 12px 28px rgba(79, 70, 229, 0.14) !important;
+}
+
+body.light-theme .cert-card-badge {
+    background: rgba(79, 70, 229, 0.14) !important;
+    color: #4338ca !important;
+}
+
+body.light-theme .cert-card-title { color: #0f172a !important; }
+
+body.light-theme .cert-preview-link,
+body.light-theme .cert-pdf-link {
+    background: rgba(255, 255, 255, 0.88) !important;
+    color: #0f172a !important;
+    border-color: rgba(79, 70, 229, 0.28) !important;
+}
+
+body.light-theme .cert-preview-link:hover,
+body.light-theme .cert-pdf-link:hover {
+    background: linear-gradient(90deg, #4f46e5, #ea580c) !important;
+    color: #ffffff !important;
+    border-color: transparent !important;
+}
+
+/* Contact Section & YouTube Channel Card (Vibrant Gradients) */
+body.light-theme .contact-info-card {
+    background: linear-gradient(145deg, #dbeafe 0%, #e0e7ff 60%, #ede9fe 100%) !important;
+    border: 1.5px solid rgba(79, 70, 229, 0.4) !important;
+    box-shadow: 0 14px 34px rgba(79, 70, 229, 0.16) !important;
+}
+
+body.light-theme .contact-form-card {
+    background: linear-gradient(145deg, #fff7ed 0%, #ffedd5 55%, #fed7aa 100%) !important;
+    border: 1.5px solid rgba(234, 88, 12, 0.42) !important;
+    box-shadow: 0 14px 34px rgba(234, 88, 12, 0.15) !important;
+}
+
+body.light-theme .youtube-channel-card {
+    background: linear-gradient(145deg, #fff1f2 0%, #ffe4e6 55%, #fecdd3 100%) !important;
+    border: 1.5px solid rgba(225, 29, 72, 0.42) !important;
+    border-top: 4px solid #e11d48 !important;
+    box-shadow: 0 14px 34px rgba(225, 29, 72, 0.15) !important;
+}
+
+body.light-theme .contact-card-title,
+body.light-theme .contact-detail-value,
+body.light-theme .youtube-header-title h3 { color: #0f172a !important; }
+
+body.light-theme .contact-card-subtitle,
+body.light-theme .contact-detail-label,
+body.light-theme .contact-social-label,
+body.light-theme .youtube-description-text { color: #475569 !important; }
+
+body.light-theme .contact-detail-item {
+    background: #f8fafc !important;
+    border-color: #e2e8f0 !important;
+}
+
+body.light-theme .contact-detail-item:hover {
+    background: #f1f5f9 !important;
+    border-color: #cbd5e1 !important;
+}
+
+body.light-theme .contact-detail-icon {
+    background: #fff7ed !important;
+    color: #c2410c !important;
+}
+
+body.light-theme .contact-social-icons a {
+    background: #f8fafc !important;
+    color: #334155 !important;
+    border-color: #cbd5e1 !important;
+}
+
+body.light-theme .contact-social-icons a:hover {
+    background: #0f172a !important;
+    color: #ffffff !important;
+    border-color: #0f172a !important;
+}
+
+body.light-theme .form-control,
+body.light-theme input.form-control,
+body.light-theme textarea.form-control {
+    background: #f8fafc !important;
+    border-color: #cbd5e1 !important;
+    color: #0f172a !important;
+}
+
+body.light-theme .form-control:focus {
+    background: #ffffff !important;
+    border-color: #c2410c !important;
+    box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.12) !important;
+}
+
+body.light-theme .form-control::placeholder {
+    color: #94a3b8 !important;
+}
+
+body.light-theme .youtube-channel-tag {
+    background: #fef2f2 !important;
+    color: #b91c1c !important;
+    border: 1px solid #fecaca !important;
+}
+
+body.light-theme .youtube-video-frame {
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06) !important;
+}
+
+/* Rich Indigo-Slate Footer with High-Contrast Light Text */
+body.light-theme footer,
+body.light-theme .footer {
+    background: linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #1e293b 100%) !important;
+    color: #e2e8f0 !important;
+    border-top: 2px solid #f97316 !important;
+}
+
+body.light-theme footer .footer-logo,
+body.light-theme footer .footer-links h4 {
+    color: #ffffff !important;
+}
+
+body.light-theme footer .footer-about p {
+    color: #cbd5e1 !important;
+}
+
+body.light-theme footer .footer-about span {
+    color: #fdba74 !important;
+    border-color: rgba(251, 146, 60, 0.48) !important;
+    background: rgba(249, 115, 22, 0.12) !important;
+}
+
+body.light-theme footer .footer-links ul li a {
+    color: #e2e8f0 !important;
+}
+
+body.light-theme footer .footer-links ul li a:hover {
+    color: #fbbf24 !important;
+}
+
+body.light-theme footer .social-icons a {
+    background: rgba(255, 255, 255, 0.1) !important;
+    color: #f8fafc !important;
+    border-color: rgba(255, 255, 255, 0.22) !important;
+}
+
+body.light-theme footer .social-icons a:hover {
+    background: #f97316 !important;
+    color: #ffffff !important;
+    border-color: #f97316 !important;
+}
+
+body.light-theme #footer-quote-text {
+    color: #e2e8f0 !important;
+}
+
+body.light-theme #footer-quote-author {
+    color: #cbd5e1 !important;
+}
+
+/* Chatbot */
+body.light-theme .chatbot-trigger-avatar-btn {
+    background: #ffffff !important;
+    border-color: #cbd5e1 !important;
+    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.16) !important;
+}
+
+body.light-theme .chatbot-window,
+body.light-theme .phone-inner-screen {
+    background: #f8fafc !important;
+    border-color: #cbd5e1 !important;
+    color: #0f172a !important;
+    box-shadow: 0 22px 54px rgba(15, 23, 42, 0.18) !important;
+}
+
+body.light-theme .phone-app-header {
+    background: #ffffff !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+}
+
+body.light-theme .phone-header-title { color: #0f172a !important; }
+body.light-theme .header-online-status { color: #16a34a !important; }
+
+body.light-theme .phone-icon-btn {
+    background: #f1f5f9 !important;
+    border-color: #e2e8f0 !important;
+    color: #334155 !important;
+}
+
+body.light-theme .phone-icon-btn:hover {
+    background: #0f172a !important;
+    color: #ffffff !important;
+}
+
+body.light-theme .phone-scroll-body { background: #f8fafc !important; }
+body.light-theme .chat-msg-sender { color: #64748b !important; }
+
+body.light-theme .chat-msg-bubble {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    color: #0f172a !important;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04) !important;
+}
+
+body.light-theme .chat-msg-bubble .chat-p,
+body.light-theme .chat-msg-bubble .chat-li-ul,
+body.light-theme .chat-msg-bubble .chat-li-ol,
+body.light-theme .chat-msg-bubble em,
+body.light-theme .chat-msg-bubble .chat-em,
+body.light-theme .chat-msg-bubble li,
+body.light-theme .chat-msg-bubble p {
+    color: #0f172a !important;
+}
+
+body.light-theme .chat-msg-user .chat-msg-bubble {
+    background: #0f172a !important;
+    border-color: transparent !important;
+    color: #ffffff !important;
+}
+
+body.light-theme .chat-msg-user .chat-msg-bubble *,
+body.light-theme .chat-msg-user .chat-msg-bubble .chat-p,
+body.light-theme .chat-msg-user .chat-msg-bubble strong {
+    color: #ffffff !important;
+}
+
+body.light-theme .chat-msg-bubble strong,
+body.light-theme .chat-msg-bubble .chat-strong,
+body.light-theme .chat-msg-bubble .chat-heading {
+    color: #0f172a !important;
+}
+
+body.light-theme .chat-msg-bubble h4.chat-heading { color: #c2410c !important; }
+
+body.light-theme .chat-msg-bubble a.chat-link {
+    color: #c2410c !important;
+    background: #fff7ed !important;
+    border-color: #fed7aa !important;
+}
+
+body.light-theme .chat-msg-bubble blockquote.chat-quote {
+    background: #f1f5f9 !important;
+    color: #334155 !important;
+}
+
+body.light-theme .chat-msg-bubble .chat-code-card {
+    background: #f1f5f9 !important;
+    border-color: #e2e8f0 !important;
+}
+
+body.light-theme .chat-msg-bubble .chat-code-header {
+    background: #e2e8f0 !important;
+    color: #475569 !important;
+}
+
+body.light-theme .chat-msg-bubble pre.chat-code-block code,
+body.light-theme .chat-msg-bubble code.chat-inline-code {
+    color: #0f172a !important;
+    background: #f1f5f9 !important;
+    border-color: #e2e8f0 !important;
+}
+
+body.light-theme .chat-msg-bubble pre.chat-code-block code {
+    background: transparent !important;
+}
+
+body.light-theme .chat-timestamp { color: #94a3b8 !important; }
+
+body.light-theme .phone-bottom-dock {
+    background: linear-gradient(180deg, transparent 0%, rgba(248, 250, 252, 0.94) 40%, #f8fafc 100%) !important;
+}
+
+body.light-theme .phone-input-capsule {
+    background: #ffffff !important;
+    border-color: #cbd5e1 !important;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06) !important;
+}
+
+body.light-theme .phone-input-field { color: #0f172a !important; }
+body.light-theme .phone-input-field::placeholder { color: #94a3b8 !important; }
+
+body.light-theme .phone-send-action-btn {
+    background: #0f172a !important;
+    border-color: transparent !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.2) !important;
+}
+
+body.light-theme .phone-send-action-btn .soundwave-bars span {
+    background: #ffffff !important;
+}
+
+body.light-theme .phone-send-action-btn.can-send {
+    background: #c2410c !important;
+    color: #ffffff !important;
+}
+
+/* Back-to-Top Arrow */
+body.light-theme .back-to-top {
+    background: linear-gradient(135deg, #0f172a 0%, #c2410c 100%) !important;
+    color: #ffffff !important;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.24) !important;
+}
+
+body.light-theme .back-to-top:hover {
+    box-shadow: 0 8px 24px rgba(194, 65, 12, 0.35) !important;
 }

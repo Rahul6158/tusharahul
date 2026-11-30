@@ -73,6 +73,7 @@
         createModeToggleButton();
         createSlideshowDots();
         createSlideshowBottomBar();
+        createThemeToggleButton();
         integrateFooterWithContact();
 
         // Setup Horizontal Galleries for sections with heavy content
@@ -140,6 +141,52 @@
         if (isSlideshowMode) {
             document.body.appendChild(button);
         }
+    }
+
+    /**
+     * Create & Manage Soothing Light / Dark Theme Toggle
+     */
+    function applyTheme(isLight, save = false) {
+        document.documentElement.classList.toggle('light-theme', isLight);
+        document.body.classList.toggle('light-theme', isLight);
+
+        const themeBtn = document.getElementById('themeToggleBtn');
+        if (themeBtn) {
+            themeBtn.classList.toggle('is-light', isLight);
+            themeBtn.setAttribute('aria-pressed', isLight ? 'true' : 'false');
+            themeBtn.setAttribute('title', isLight ? 'Switch to Dark Theme' : 'Switch to Soothing Light Theme');
+            themeBtn.innerHTML = `
+                <i class="fas ${isLight ? 'fa-moon' : 'fa-sun'}"></i>
+                <span class="theme-label-text">${isLight ? 'Dark' : 'Light'}</span>
+            `;
+        }
+
+        if (save) {
+            localStorage.setItem('tusha_portfolio_theme_v2', isLight ? 'light' : 'dark');
+        }
+    }
+
+    function createThemeToggleButton() {
+        const themeBtn = document.getElementById('themeToggleBtn');
+        if (!themeBtn) return;
+
+        if (!themeBtn.dataset.bound) {
+            themeBtn.dataset.bound = '1';
+            themeBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const nextIsLight = !document.documentElement.classList.contains('light-theme');
+                applyTheme(nextIsLight, true);
+            });
+        }
+
+        if (isSlideshowMode) {
+            document.body.appendChild(themeBtn);
+        }
+
+        // Default to Dark Mode; versioned key clears any previous test Light-mode state
+        localStorage.removeItem('tusha_portfolio_theme');
+        const savedTheme = localStorage.getItem('tusha_portfolio_theme_v2');
+        applyTheme(savedTheme === 'light', false);
     }
 
     /**
@@ -785,7 +832,7 @@
             const stage = document.getElementById('expStackStage');
 
             grid.innerHTML = MILESTONES.map((m, idx) => `
-                <article class="exp-mini-card ${m.isCurrent ? 'is-current' : ''} exp-stack-pos-${idx}" data-exp-idx="${idx}" tabindex="0" role="button" aria-label="Open experience dossier for ${m.company} — ${m.shortRole}">
+                <article class="exp-mini-card ${m.themeClass || ''} ${m.isCurrent ? 'is-current' : ''} exp-stack-pos-${idx}" data-exp-idx="${idx}" tabindex="0" role="button" aria-label="Open experience dossier for ${m.company} — ${m.shortRole}">
                     <div class="exp-tl-marker ${m.isCurrent ? 'is-current' : ''}">
                         <span class="exp-wiggly-dot" aria-hidden="true">
                             ${m.isCurrent ? '<span class="exp-wiggly-dot-ping"></span>' : ''}
@@ -882,9 +929,9 @@
                     <h4 class="exp-modal-section-heading"><i class="fas fa-rocket"></i> Projects, Articles &amp; Credentials</h4>
                     <div class="exp-modal-projects-list">
                         ${m.projectsAndArticles.map(p => {
-                            const pIcon = p.primaryIcon || (p.primaryExternal ? 'fa-file-pdf' : 'fa-book-open');
-                            const sIcon = p.secondaryIcon || 'fab fa-github';
-                            return `
+                const pIcon = p.primaryIcon || (p.primaryExternal ? 'fa-file-pdf' : 'fa-book-open');
+                const sIcon = p.secondaryIcon || 'fab fa-github';
+                return `
                             <div class="exp-modal-project-card">
                                 <div>
                                     <div class="exp-modal-project-title">${p.name}</div>
@@ -902,7 +949,7 @@
                                 </div>
                             </div>
                         `;
-                        }).join('')}
+            }).join('')}
                     </div>
                 </div>
             ` : '';
@@ -1364,10 +1411,14 @@
         const activeId = slideElements[targetIndex] ? slideElements[targetIndex].id : '';
         window.dispatchEvent(new CustomEvent('slideshow:slideChanged', { detail: { id: activeId } }));
 
-        // Move mode toggle button to document.body so it floats when navbar disappears
+        // Move mode & theme toggle buttons to document.body so they float when navbar disappears
         const btn = document.getElementById('portfolioModeToggle');
         if (btn && btn.parentElement && btn.parentElement.id === 'portfolioModeToggleLi') {
             document.body.appendChild(btn);
+        }
+        const themeBtn = document.getElementById('themeToggleBtn');
+        if (themeBtn) {
+            document.body.appendChild(themeBtn);
         }
 
         updateToggleButtonUI();
@@ -1403,9 +1454,14 @@
             }
         }
 
-        // Move mode toggle button back into the navbar menu item
+        // Move mode & theme toggle buttons back into their navbar menu items
         const btn = document.getElementById('portfolioModeToggle');
+        const themeBtn = document.getElementById('themeToggleBtn');
         const navLi = document.getElementById('portfolioModeToggleLi');
+        const themeLi = document.getElementById('themeToggleLi');
+        if (themeBtn && (themeLi || navLi)) {
+            (themeLi || navLi).appendChild(themeBtn);
+        }
         if (btn && navLi) {
             navLi.appendChild(btn);
         }
@@ -1430,6 +1486,10 @@
      */
     function updateNormalNavScrollSpy() {
         if (isSlideshowMode) return;
+        const navbarEl = document.querySelector('.navbar');
+        if (navbarEl) {
+            navbarEl.classList.toggle('nav-sticky', window.scrollY > 80);
+        }
         const navLinks = document.querySelectorAll('.navbar-nav a.nav-link[href^="#"]');
         if (!navLinks.length) return;
 
@@ -1753,6 +1813,7 @@
                 '.slideshow-dots-nav',
                 '.slideshow-bottom-bar',
                 '#portfolioModeToggle',
+                '#themeToggleBtn',
                 '#chatbotWindow',
                 '#chatbotToggleBtn',
                 '.chatbot-container',
